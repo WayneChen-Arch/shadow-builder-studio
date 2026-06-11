@@ -6,11 +6,9 @@
 
 ## 在线访问
 
-部署完成后：
+**https://waynechen-arch.github.io/shadow-builder-studio/**
 
-```
-https://<你的GitHub用户名>.github.io/shadow-builder-studio/
-```
+GitHub 仓库：https://github.com/WayneChen-Arch/shadow-builder-studio
 
 ## 本地预览
 
