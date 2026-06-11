@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>???? ? ???</title>
+    <style>
+      :root {
+        --bg: #0f0f0f;
+        --panel: #1a1a1a;
+        --text: #f5f5f5;
+        --muted: #999;
+        --accent: #ffffff;
+        --phone-width: 390px;
+        --phone-height: 844px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 3rem;
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+
+      .intro {
+        margin: 0 0 2rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+        max-width: 52ch;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+
+      .phone-shell {
+        width: calc(var(--phone-width) + 28px);
+        padding: 14px;
+        border-radius: 36px;
+        background: #2a2a2a;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .phone-screen {
+        width: var(--phone-width);
+        height: var(--phone-height);
+        border: 0;
+        border-radius: 24px;
+        background: #fff;
+        display: block;
+      }
+
+      .side-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 1.25rem 1.35rem;
+      }
+
+      .card h2 {
+        margin: 0 0 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .url-box {
+        word-break: break-all;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.92rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+
+      .qr-wrap {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .qr-wrap img {
+        width: 140px;
+        height: 140px;
+        border-radius: 8px;
+        background: #fff;
+        padding: 6px;
+      }
+
+      .qr-note {
+        font-size: 0.88rem;
+        color: var(--muted);
+        max-width: 22ch;
+      }
+
+      ol {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      ol li {
+        margin-bottom: 0.45rem;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: transparent;
+        color: var(--text);
+        padding: 0.55rem 0.9rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .warning {
+        margin-top: 1rem;
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        background: rgba(255, 180, 0, 0.12);
+        color: #ffd966;
+        font-size: 0.85rem;
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+          justify-items: center;
+        }
+
+        .side-panel {
+          width: 100%;
+          max-width: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>????</h1>
+      <p class="intro">
+        ??????????390 � 844??????????? Wi-Fi
+        ?????????????????
+      </p>
+
+      <div class="layout">
+        <div class="phone-shell">
+          <iframe
+            id="preview-frame"
+            class="phone-screen"
+            title="???????"
+            src="./index.html"
+          ></iframe>
+        </div>
+
+        <div class="side-panel">
+          <div class="card">
+            <h2>??????</h2>
+            <div class="url-box" id="phone-url">?????</div>
+            <div class="qr-wrap">
+              <img id="qr-code" alt="???????" width="140" height="140" />
+              <p class="qr-note">????????? Wi-Fi????????</p>
+            </div>
+            <div class="toolbar">
+              <button class="btn" type="button" id="copy-url">????</button>
+              <button class="btn" type="button" id="reload-frame">????</button>
+              <button class="btn" type="button" id="open-site">?????</button>
+            </div>
+            <div class="warning" id="file-warning">
+              ??????????????????????????????
+              <code>py -m http.server 3456</code>????????
+              <code>http://localhost:3456/mobile-preview.html</code>?
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>????</h2>
+            <ol>
+              <li>?????????????<br /><code>py -m http.server 3456</code></li>
+              <li>????????<br /><code>http://localhost:3456/mobile-preview.html</code></li>
+              <li>????????? IP ???? 192.168.x.x?</li>
+              <li>????????????</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const frame = document.getElementById("preview-frame");
+        const phoneUrlEl = document.getElementById("phone-url");
+        const qrImg = document.getElementById("qr-code");
+        const fileWarning = document.getElementById("file-warning");
+        const isFileProtocol = window.location.protocol === "file:";
+
+        function getSiteUrl() {
+          if (isFileProtocol) {
+            return null;
+          }
+          const origin = window.location.origin;
+          const folder = window.location.pathname.replace(/\/mobile-preview\.html$/, "");
+          return origin + folder + "/index.html";
+        }
+
+        function updatePreviewLinks() {
+          const siteUrl = getSiteUrl();
+
+          if (!siteUrl) {
+            phoneUrlEl.textContent = "?????????????????";
+            fileWarning.style.display = "block";
+            qrImg.removeAttribute("src");
+            return;
+          }
+
+          phoneUrlEl.textContent = siteUrl;
+          qrImg.src =
+            "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=" +
+            encodeURIComponent(siteUrl);
+        }
+
+        document.getElementById("copy-url").addEventListener("click", async () => {
+          const siteUrl = getSiteUrl();
+          if (!siteUrl) return;
+          try {
+            await navigator.clipboard.writeText(siteUrl);
+            document.getElementById("copy-url").textContent = "???";
+            setTimeout(() => {
+              document.getElementById("copy-url").textContent = "????";
+            }, 1500);
+          } catch {
+            window.prompt("???????", siteUrl);
+          }
+        });
+
+        document.getElementById("reload-frame").addEventListener("click", () => {
+          frame.src = frame.src.split("?")[0] + "?t=" + Date.now();
+        });
+
+        document.getElementById("open-site").addEventListener("click", () => {
+          const siteUrl = getSiteUrl();
+          if (siteUrl) window.open(siteUrl, "_blank");
+        });
+
+        updatePreviewLinks();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build helpers (temporary)
+_build.py
+build-portfolio.py
+
+# Logs
+*.log

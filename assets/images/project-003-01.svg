@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <rect width="1600" height="1200" fill="#ebebeb"/>
+  <rect x="100" y="200" width="1400" height="800" fill="#d5d5d5"/>
+  <rect x="200" y="280" width="1200" height="60" fill="#bfbfbf"/>
+  <rect x="200" y="400" width="1200" height="60" fill="#bfbfbf"/>
+  <rect x="200" y="520" width="1200" height="60" fill="#bfbfbf"/>
+  <text x="800" y="680" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" fill="#555">Urban Library</text>
+  <text x="800" y="740" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#777">Reading Hall  �b:`�\��G</text>
+</svg>

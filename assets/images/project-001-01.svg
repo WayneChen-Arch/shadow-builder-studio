@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <rect width="1600" height="1200" fill="#e8e8e8"/>
+  <rect x="120" y="80" width="1360" height="1040" fill="#d0d0d0"/>
+  <rect x="200" y="160" width="520" height="880" fill="#bdbdbd"/>
+  <rect x="780" y="240" width="620" height="720" fill="#a8a8a8"/>
+  <line x1="120" y1="80" x2="1480" y2="1120" stroke="#999" stroke-width="2" opacity="0.35"/>
+  <line x1="1480" y1="80" x2="120" y2="1120" stroke="#999" stroke-width="2" opacity="0.35"/>
+  <text x="800" y="580" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" fill="#555">Riverside Community Center</text>
+  <text x="800" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#777">Exterior  �b:`�\��G</text>
+</svg>

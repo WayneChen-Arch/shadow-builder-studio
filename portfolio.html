@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="????? Shadow Builder Studio ? ???????" />
+    <title>????? ? Shadow Builder Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+:root {
+  --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-muted: #666666;
+  --nav-width: clamp(8rem, 18vw, 14rem);
+  --content-max: min(72vw, 920px);
+  --page-padding: clamp(1rem, 3vw, 2.5rem);
+  --base-size: clamp(14px, 1.05vw, 16px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--base-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.55;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* ── Navigation ── */
+
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: var(--page-padding);
+  background: var(--color-bg);
+}
+
+.nav-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.nav-brand {
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  margin-bottom: 0.15rem;
+}
+
+.nav-link {
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+  line-height: 1.35;
+}
+
+.nav-link.is-active {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ── Main layout ── */
+
+.main {
+  padding-left: calc(var(--nav-width) + var(--page-padding) * 2);
+}
+
+.section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-margin-top: 0;
+}
+
+.projects-anchor {
+  height: 0;
+  scroll-margin-top: 0;
+}
+
+/* ── Profile ── */
+
+.section-profile {
+  display: flex;
+  align-items: center;
+  --profile-title-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  --profile-body-size: 0.78rem;
+}
+
+.section-layout {
+  display: grid;
+  grid-template-columns: var(--nav-width) 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--page-padding);
+}
+
+.section-label {
+  align-self: start;
+}
+
+.section-title {
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.section-profile .section-title,
+.section-profile h2 {
+  font-size: var(--profile-title-size);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.section-profile p,
+.section-profile li,
+.section-profile a,
+.section-profile .profile-tagline,
+.section-profile .list-year,
+.section-profile .list-text {
+  font-size: var(--profile-body-size);
+  font-weight: 400;
+  line-height: 1.6;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 900px;
+}
+
+.profile-content--studio {
+  grid-template-columns: 1fr;
+  max-width: min(92vw, 48rem);
+}
+
+.profile-bio-zh {
+  margin-bottom: 0.5rem;
+}
+
+.profile-bio-zh:last-of-type {
+  margin-bottom: 0.85rem;
+}
+
+.profile-bio-en {
+  margin-bottom: 0.5rem;
+  max-width: 38ch;
+}
+
+.profile-bio-en:last-of-type {
+  margin-bottom: 0;
+}
+
+.profile-bio p {
+  margin-bottom: 0.75rem;
+  max-width: 36ch;
+}
+
+.profile-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.profile-list-block h2 {
+  margin-bottom: 0.85rem;
+}
+
+.profile-list-block li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ── Projects ── */
+
+.section-project {
+  position: relative;
+}
+
+.project-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--page-padding);
+  padding-right: calc(var(--page-padding) + var(--nav-width) * 0.5);
+}
+
+.media-block {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0;
+}
+
+.media-frame {
+  width: 100%;
+  position: relative;
+}
+
+.media-frame.carousel {
+  cursor: ew-resize;
+}
+
+.carousel-image {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  object-fit: contain;
+  margin: 0 auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.carousel-image.is-active {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-image:not(.is-active) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.media-frame[data-total="1"] .carousel-image {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  z-index: 2;
+}
+
+.carousel-hit-prev {
+  left: 0;
+}
+
+.carousel-hit-next {
+  right: 0;
+}
+
+.carousel-counter {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.media-block:not(.has-carousel) .media-frame {
+  cursor: default;
+}
+
+.media-caption {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1vw, 0.78rem);
+  line-height: 1.55;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.media-caption span {
+  display: block;
+}
+
+/* ── Tablet ── */
+
+@media (max-width: 900px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .section-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .project-gallery {
+    padding-right: var(--page-padding);
+  }
+}
+
+/* ── Mobile ── */
+
+@media (max-width: 640px) {
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem var(--page-padding);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .nav-stack {
+    flex-flow: row wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.72rem;
+  }
+
+  .main {
+    padding-left: 0;
+    padding-top: 3.5rem;
+  }
+
+  .section {
+    min-height: auto;
+  }
+
+  .section-profile {
+    align-items: flex-start;
+    padding-top: 1rem;
+  }
+
+  .profile-bio-zh,
+  .profile-bio-en {
+    max-width: none;
+  }
+
+  .profile-bio p {
+    max-width: none;
+  }
+
+  .profile-list-block li {
+    grid-template-columns: 3rem 1fr;
+  }
+
+  .project-gallery {
+    min-height: auto;
+    padding-bottom: 2rem;
+  }
+
+  .carousel-image {
+    max-height: none;
+  }
+}
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <aside class="site-nav" aria-label="???">
+      <nav class="nav-stack" id="site-nav"></nav>
+    </aside>
+
+    <main id="main" class="main"></main>
+
+    <script>
+/**
+ * 作品集数据 — 在此编辑工作室与项目信息
+ * 图片放入 assets/images/，视频放入 assets/videos/
+ */
+const PORTFOLIO = {
+  siteTitle: "筑影工作室 · Shadow Builder Studio",
+  profile: {
+    id: "about",
+    nameZh: "筑影工作室",
+    nameEn: "Shadow Builder Studio",
+    bioZh: [
+      "凡所有相，皆是虚妄。",
+      "筑影者，记录未成之筑，拍摄未现之影。",
+    ],
+    bioEn: [
+      '"All that is visible is illusion."',
+      "We capture what has not been built, photograph what has not yet appeared.",
+    ],
+    email: "shadow.builder.studio@gmail.com",
+  },
+  projects: [
+    {
+      id: "project-001",
+      navLabel: "PROJECT 001",
+      title: "河岸社区中心",
+      architect: "筑影工作室 Shadow Builder Studio",
+      subtitle: "Riverside Community Center",
+      coordinates: '39°54\'23"N 116°23\'45"E',
+      location: "北京，中国",
+      year: "2024",
+      poster: "assets/images/project-001-poster.png",
+      images: [
+        "assets/images/project-001-01 (1).png",
+        "assets/images/project-001-01 (2).png",
+        "assets/images/project-001-01 (3).png",
+      ],
+    },
+    {
+      id: "project-002",
+      navLabel: "PROJECT 002",
+      title: "山地住宅",
+      architect: "筑影工作室 Shadow Builder Studio",
+      subtitle: "Mountain House",
+      coordinates: '30°15\'08"N 120°09\'32"E',
+      location: "杭州，中国",
+      year: "2023",
+      poster: "assets/images/project-002-poster.png",
+      images: [
+        "assets/images/project-002-01 (1).png",
+        "assets/images/project-002-01 (2).png",
+        "assets/images/project-002-01 (3).png",
+        "assets/images/project-002-01 (4).png",
+      ],
+    },
+    {
+      id: "project-003",
+      navLabel: "PROJECT 003",
+      title: "城市图书馆改造",
+      architect: "筑影工作室 Shadow Builder Studio",
+      subtitle: "Urban Library Renovation",
+      coordinates: '31°13\'45"N 121°28\'12"E',
+      location: "上海，中国",
+      year: "2022",
+      poster: "assets/images/project-003-poster.png",
+      images: ["assets/images/project-003-poster.png"],
+    },
+  ],
+};
+
+
+(function () {
+  const main = document.getElementById("main");
+  const siteNav = document.getElementById("site-nav");
+
+  document.title = PORTFOLIO.siteTitle;
+
+  function encodeAssetPath(path) {
+    return path
+      .split("/")
+      .map((part) => encodeURIComponent(part))
+      .join("/");
+  }
+
+  function buildCaption(project) {
+    const lines = [
+      project.architect,
+      `${project.subtitle} — Coordinates: ${project.coordinates}`,
+      `${project.location} — ${project.year}`,
+    ];
+    return lines.join("\n");
+  }
+
+  function formatCaption(text) {
+    return text
+      .split("\n")
+      .map((line) => `<span>${escapeHtml(line)}</span>`)
+      .join("");
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderNav() {
+    siteNav.innerHTML = `
+      <span class="nav-brand">Shadow Builder Studio</span>
+      <a class="nav-link" href="#about" data-nav="about">About</a>
+      <a class="nav-link" href="#projects" data-nav="projects">Projects</a>
+    `;
+  }
+
+  function renderProfile() {
+    const p = PORTFOLIO.profile;
+    const bioZhHtml = p.bioZh
+      .map((line) => `<p class="profile-bio-zh">${escapeHtml(line)}</p>`)
+      .join("");
+    const bioEnHtml = p.bioEn
+      .map((line) => `<p class="profile-bio-en">${escapeHtml(line)}</p>`)
+      .join("");
+
+    return `
+      <section id="${p.id}" class="section section-profile" data-section="${p.id}">
+        <div class="section-layout">
+          <aside class="section-label">
+            <h1 class="section-title">${escapeHtml(p.nameZh)}<br />${escapeHtml(p.nameEn)}</h1>
+          </aside>
+          <div class="section-content profile-content profile-content--studio">
+            <div class="profile-intro">
+              <div class="profile-bio">${bioZhHtml}${bioEnHtml}</div>
+              <div class="profile-contact">
+                <a href="mailto:${p.email}">${escapeHtml(p.email)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderProjectGallery(project) {
+    const images = project.images || [];
+    const caption = formatCaption(buildCaption(project));
+    const hasCarousel = images.length > 1;
+
+    const slidesHtml = images
+      .map(
+        (src, index) => `
+          <img
+            class="carousel-image${index === 0 ? " is-active" : ""}"
+            src="${encodeAssetPath(src)}"
+            alt="${escapeHtml(project.title)} — ${index + 1}/${images.length}"
+            width="1600"
+            height="1200"
+            loading="${index === 0 ? "eager" : "lazy"}"
+            decoding="async"
+            data-index="${index}"
+          />
+        `
+      )
+      .join("");
+
+    const controlsHtml = hasCarousel
+      ? `
+          <button type="button" class="carousel-hit carousel-hit-prev" aria-label="上一张"></button>
+          <button type="button" class="carousel-hit carousel-hit-next" aria-label="下一张"></button>
+          <span class="carousel-counter" aria-live="polite">1 / ${images.length}</span>
+        `
+      : "";
+
+    return `
+      <figure class="media-block${hasCarousel ? " has-carousel" : ""}">
+        <div class="media-frame carousel" data-total="${images.length}">
+          ${slidesHtml}
+          ${controlsHtml}
+        </div>
+        <figcaption class="media-caption">${caption}</figcaption>
+      </figure>
+    `;
+  }
+
+  function renderProject(project) {
+    return `
+      <section id="${project.id}" class="section section-project" data-section="${project.id}">
+        <div class="project-gallery">
+          ${renderProjectGallery(project)}
+        </div>
+      </section>
+    `;
+  }
+
+  renderNav();
+  main.innerHTML =
+    `<div id="projects" class="projects-anchor" data-section="projects" aria-hidden="true"></div>` +
+    PORTFOLIO.projects.map(renderProject).join("") +
+    renderProfile();
+
+  function initCarousels() {
+    document.querySelectorAll(".media-frame.carousel").forEach((frame) => {
+      const total = parseInt(frame.dataset.total, 10);
+      if (total <= 1) return;
+
+      const images = Array.from(frame.querySelectorAll(".carousel-image"));
+      const counter = frame.querySelector(".carousel-counter");
+      const prevBtn = frame.querySelector(".carousel-hit-prev");
+      const nextBtn = frame.querySelector(".carousel-hit-next");
+      let current = 0;
+
+      function show(index) {
+        current = (index + total) % total;
+        images.forEach((img, i) => {
+          img.classList.toggle("is-active", i === current);
+        });
+        if (counter) {
+          counter.textContent = `${current + 1} / ${total}`;
+        }
+      }
+
+      prevBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(current - 1);
+      });
+
+      nextBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        show(current + 1);
+      });
+
+      frame.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          show(current - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          show(current + 1);
+        }
+      });
+
+      frame.setAttribute("tabindex", "0");
+    });
+  }
+
+  initCarousels();
+
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  function defaultSectionId() {
+    return "projects";
+  }
+
+  function isProjectsSection(sectionId) {
+    return sectionId === "projects" || sectionId.startsWith("project-");
+  }
+
+  function setActiveNav(activeId) {
+    navLinks.forEach((link) => {
+      const navTarget = link.dataset.nav;
+      const isActive = navTarget === activeId;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function getActiveSection() {
+    const viewportMid = window.scrollY + window.innerHeight / 2;
+    const sections = document.querySelectorAll("[data-section]");
+    let active = defaultSectionId();
+
+    sections.forEach((section) => {
+      if (section.id === "projects") return;
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (viewportMid >= top && viewportMid < bottom) {
+        active = section.dataset.section;
+      }
+    });
+
+    if (isProjectsSection(active)) {
+      return "projects";
+    }
+
+    return active;
+  }
+
+  function scrollToSection(id, behavior = "instant") {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior, block: "start" });
+    setActiveNav(isProjectsSection(id) ? "projects" : id);
+  }
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setActiveNav(getActiveSection());
+          ticking = false;
+        });
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("hashchange", () => {
+    const id = window.location.hash.slice(1) || defaultSectionId();
+    scrollToSection(id, "instant");
+  });
+
+  window.addEventListener("load", () => {
+    const id = window.location.hash.slice(1) || defaultSectionId();
+    scrollToSection(id, "instant");
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      history.pushState(null, "", `#${id}`);
+      scrollToSection(id, "smooth");
+    });
+  });
+})();
+
+    </script>
+  </body>
+</html>
