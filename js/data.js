@@ -1,13 +1,9 @@
 /**
  * 作品集数据 — 在此编辑工作室与项目信息
- * 图片放入 assets/images/，视频放入 assets/videos/
  */
 const PORTFOLIO = {
   siteTitle: "筑影工作室 · Shadow Builder Studio",
   profile: {
-    id: "about",
-    nameZh: "筑影工作室",
-    nameEn: "Shadow Builder Studio",
     bioZh: [
       "凡所有相，皆是虚妄。",
       "筑影者，记录未成之筑，拍摄未现之影。",
@@ -18,9 +14,61 @@ const PORTFOLIO = {
     ],
     email: "shadow.builder.studio@gmail.com",
   },
+  categories: [
+    {
+      id: "paperallel",
+      name: "Paperallel",
+      introZh: "拍摄大师的纸上平行宇宙。",
+      introEn: "Shoot the masters' paper parallel universes.",
+    },
+    {
+      id: "unbuiltopia",
+      name: "Unbuiltopia",
+      introZh: "记录我的建筑白日梦。",
+      introEn: "Record my architectural daydreams.",
+    },
+  ],
   projects: [
     {
+      id: "project-paperallel-001",
+      category: "paperallel",
+      navLabel: "PAPERALLEL 001",
+      title: "宝丽来大厦",
+      architect: "贝聿铭 I.M. Pei",
+      subtitle: "宝丽来大厦 Polaroid Building",
+      coordinates: '42°21\'41"N 71°08\'37"W',
+      location: "剑桥，马萨诸塞州，美国 Cambridge, Massachusetts, USA",
+      year: "1969",
+      poster: "assets/images/Paperallel/paperallel-polaroid-cover.jpg",
+      images: [
+        "assets/images/Paperallel/paperallel-polaroid-01.jpg",
+        "assets/images/Paperallel/paperallel-polaroid-02.jpg",
+        "assets/images/Paperallel/paperallel-polaroid-03.jpg",
+      ],
+    },
+    {
+      id: "project-paperallel-002",
+      category: "paperallel",
+      navLabel: "PAPERALLEL 002",
+      title: "郑州幼儿园",
+      architect: "张永和 Yung Ho Chang",
+      subtitle: "郑州幼儿园 Zhengzhou Kindergarten",
+      coordinates: '34°46\'12"N 113°39\'08"E',
+      location: "郑州，中国 Zhengzhou, China",
+      year: "1993",
+      poster: "assets/images/Paperallel/paperallel-zhengzhou-cover.png",
+      images: [
+        "assets/images/Paperallel/paperallel-zhengzhou-01.png",
+        "assets/images/Paperallel/paperallel-zhengzhou-02.png",
+        "assets/images/Paperallel/paperallel-zhengzhou-03.jpg",
+        "assets/images/Paperallel/paperallel-zhengzhou-04.jpg",
+        "assets/images/Paperallel/paperallel-zhengzhou-05.jpg",
+        "assets/images/Paperallel/paperallel-zhengzhou-06.jpg",
+      ],
+    },
+    {
       id: "project-001",
+      category: "paperallel",
       navLabel: "PROJECT 001",
       title: "河岸社区中心",
       architect: "筑影工作室 Shadow Builder Studio",
@@ -37,6 +85,7 @@ const PORTFOLIO = {
     },
     {
       id: "project-002",
+      category: "unbuiltopia",
       navLabel: "PROJECT 002",
       title: "山地住宅",
       architect: "筑影工作室 Shadow Builder Studio",
@@ -54,6 +103,7 @@ const PORTFOLIO = {
     },
     {
       id: "project-003",
+      category: "unbuiltopia",
       navLabel: "PROJECT 003",
       title: "城市图书馆改造",
       architect: "筑影工作室 Shadow Builder Studio",
