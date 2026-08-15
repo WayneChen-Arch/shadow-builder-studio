@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "photo-abstract-editorial": {
+      "source": "ZzzLc0405/photo-abstract-editorial",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "60caa78739f7144d8cefdba60ac19e26b8deb1a3dd91b53493e949e800a1bd99"
+    }
+  }
+}
